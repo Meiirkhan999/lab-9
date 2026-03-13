@@ -1,0 +1,13 @@
+{
+  "name": "lab-09-runner",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Run Lab_09 task1 and task2 dev servers from one command",
+  "scripts": {
+    "predev": "npm --prefix \"Lab_09/task1/perf-app\" install && npm --prefix \"Lab_09/task2/virt-app\" install",
+    "dev:lab9.1": "npm --prefix \"Lab_09/task1/perf-app\" run dev -- --port 5173 --open",
+    "dev:lab9.2": "npm --prefix \"Lab_09/task2/virt-app\" run dev -- --port 5174",
+    "dev": "npx -y concurrently -n \"lab9.1,lab9.2\" -c \"cyan,magenta\" \"npm:dev:lab9.1\" \"npm:dev:lab9.2\""
+  }
+}
+

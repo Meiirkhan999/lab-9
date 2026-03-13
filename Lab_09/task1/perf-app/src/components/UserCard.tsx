@@ -1,0 +1,44 @@
+import { memo } from 'react'
+
+interface User {
+  id: number
+  name: string
+  email: string
+}
+
+interface UserCardProps {
+  user: User
+}
+
+// With memo - only re-renders when user prop changes
+export const UserCard = memo(function UserCard({ user }: UserCardProps) {
+  console.log('UserCard render')
+  return (
+    <div className="card">
+      <h3>{user.name}</h3>
+      <p>{user.email}</p>
+    </div>
+  )
+})
+
+// Custom comparison function (optional)
+export const UserCardWithCompare = memo(
+  function UserCardWithCompare({ user }: UserCardProps) {
+    console.log('UserCardWithCompare render')
+    return (
+      <div className="card">
+        <h3>{user.name}</h3>
+        <p>{user.email}</p>
+      </div>
+    )
+  },
+  (prevProps, nextProps) => {
+    // Return true if props are equal (don't re-render)
+    return (
+      prevProps.user.id === nextProps.user.id &&
+      prevProps.user.name === nextProps.user.name &&
+      prevProps.user.email === nextProps.user.email
+    )
+  },
+)
+

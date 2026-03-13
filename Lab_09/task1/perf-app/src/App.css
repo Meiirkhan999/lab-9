@@ -1,0 +1,97 @@
+.app {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+header {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  box-shadow: var(--shadow);
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+}
+
+.card {
+  border-radius: 14px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(2, 132, 199, 0.18);
+  margin-top: 1rem;
+}
+
+.chart {
+  margin-top: 1rem;
+}
+
+.activity-feed {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.buttons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text);
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  transition:
+    transform 0.05s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(2, 132, 199, 0.4);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+input[type='checkbox'] {
+  accent-color: var(--brand);
+}
+
+code {
+  background: rgba(2, 132, 199, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+}
+
+ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--muted);
+}
